@@ -63,6 +63,43 @@ python3 -m http.server 8000
 # 打开 http://localhost:8000
 ```
 
+## 发布到 GitHub Pages（变成一个网址，手机也能直接打开）
+
+本地仓库已经初始化并提交过了，剩下只在 GitHub 上操作：
+
+1. 在 GitHub 上新建一个**空仓库**（不要勾选 README / .gitignore），名字随意，例如 `happybd`。
+2. 把本地代码推上去：
+
+```bash
+cd /Users/ywy/Documents/codexHappybd
+git remote add origin https://github.com/<你的用户名>/happybd.git
+git push -u origin main
+```
+
+   密码处要填 **Personal Access Token**（不是登录密码）：
+   GitHub → Settings → Developer settings → Personal access tokens → Generate new token，
+   勾上 `Contents: Read and write`，把它当密码粘进去。
+
+3. 打开仓库页面 → **Settings → Pages**：
+   - Source 选 `Deploy from a branch`
+   - Branch 选 `main`，目录选 `/ (root)`，点 Save
+
+等 1 分钟左右，地址就是 `https://<你的用户名>.github.io/happybd/`。
+如果仓库名取成 `<你的用户名>.github.io`，地址会更短：`https://<你的用户名>.github.io/`。
+
+以后改了台词或礼物，重新发布只要：
+
+```bash
+python3 tools/build.py
+git add -A && git commit -m "更新"
+git push
+```
+
+一分钟左右线上会自动更新。
+
+> 注意：Pages 站点是公开的，拿到网址的人都能看（照片仍然只存在她自己的浏览器里，不会上传）。
+> 私有仓库也能开 Pages，但需要 GitHub Pro；如果不想公开，改用 Netlify Drop（拖入 `index.html`）也能得到一个网址。
+
 ## 小提示
 
 - 进度和照片存在浏览器本地（localStorage），换浏览器/清缓存会重置。
