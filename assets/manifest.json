@@ -1,0 +1,110 @@
+{
+  "girl-front": {
+    "width": 51,
+    "height": 70
+  },
+  "girl-back": {
+    "width": 51,
+    "height": 70
+  },
+  "girl-side": {
+    "width": 45,
+    "height": 70
+  },
+  "girl-sleep": {
+    "width": 53,
+    "height": 65
+  },
+  "boy-front": {
+    "width": 46,
+    "height": 74
+  },
+  "boy-back": {
+    "width": 40,
+    "height": 65
+  },
+  "boy-side": {
+    "width": 38,
+    "height": 67
+  },
+  "couple": {
+    "width": 96,
+    "height": 91
+  },
+  "couple-sit": {
+    "width": 106,
+    "height": 86
+  },
+  "bed": {
+    "width": 168,
+    "height": 129
+  },
+  "nightstand": {
+    "width": 54,
+    "height": 56
+  },
+  "wardrobe": {
+    "width": 74,
+    "height": 107
+  },
+  "shelf": {
+    "width": 61,
+    "height": 69
+  },
+  "desk": {
+    "width": 118,
+    "height": 90
+  },
+  "tv": {
+    "width": 98,
+    "height": 82
+  },
+  "window": {
+    "width": 87,
+    "height": 78
+  },
+  "fence": {
+    "width": 114,
+    "height": 72
+  },
+  "flowers": {
+    "width": 40,
+    "height": 63
+  },
+  "vase": {
+    "width": 30,
+    "height": 56
+  },
+  "bear": {
+    "width": 56,
+    "height": 66
+  },
+  "plant": {
+    "width": 41,
+    "height": 69
+  },
+  "tree": {
+    "width": 62,
+    "height": 82
+  },
+  "rug": {
+    "width": 120,
+    "height": 66
+  },
+  "lamp": {
+    "width": 26,
+    "height": 45
+  },
+  "record": {
+    "width": 36,
+    "height": 44
+  },
+  "cabinet": {
+    "width": 58,
+    "height": 55
+  },
+  "small-plant": {
+    "width": 25,
+    "height": 34
+  }
+}

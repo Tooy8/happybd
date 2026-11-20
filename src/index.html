@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<meta name="description" content="一个可以牵手、探索和拆开惊喜的生日小世界。">
+<title>把今天，送给你 · 生日小世界</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar"><div><div class="eyebrow"><span class="tiny-star">✳</span> A LITTLE WORLD, ALL FOR YOU</div><h1>把今天，送给你<span class="title-flower">✿</span></h1></div><button id="sound" class="round-button" aria-label="开启音乐" title="音乐">♫<span class="sound-dot"></span></button></header>
+  <nav class="places" aria-label="场景位置"><span class="place active" data-room="living"><b>01</b> 暖暖客厅</span><i>· · ·</i><span class="place" data-room="bedroom"><b>02</b> 晚安卧室</span><i>· · ·</i><span class="place" data-room="garden"><b>03</b> 星光花园</span></nav>
+  <section class="stage" aria-label="生日小世界游戏">
+    <canvas id="world" tabindex="0" aria-label="用虚拟摇杆或键盘方向键移动，靠近物品后点击互动"></canvas>
+    <div class="scene-heading"><span id="room-kicker">OUR LITTLE HOME</span><h2 id="room-title">有你在，就是好天气</h2></div>
+    <div class="gift-counter"><span>小小惊喜</span><b id="gift-count">0 / 3</b></div>
+    <div class="status-pill" id="holding-status" hidden>♡ 正在牵手 · 一起慢慢走</div>
+    <div class="scene-note" id="scene-note">拖动左下摇杆，去找那个等你的人</div>
+    <div id="fade" class="fade"></div>
+  </section>
+  <section class="controls" aria-label="游戏操作">
+    <div class="joystick-area"><div id="joystick" class="joystick" role="group" aria-label="虚拟摇杆，按住并拖动可移动"><div class="joystick-cross"></div><div id="stick" class="stick"></div></div><span class="control-label">慢慢走，不着急</span></div>
+    <div class="context"><span class="context-spark">✧</span><p id="context-title">每个角落，都有一点偏爱</p><span id="context-hint">靠近人物或礼物，发现互动</span><button id="help" class="text-button">玩法与小地图 ↗</button></div>
+    <div class="action-area"><button id="interact" class="interact" disabled><span id="action-icon">✧</span><b id="action-label">互动</b></button><span class="control-label">靠近后点这里</span></div>
+  </section>
+  <footer><span>MADE WITH LOVE & A LITTLE MAGIC</span><button id="collection" class="text-button">我的礼物 <span>↗</span></button></footer>
+</main>
+<section id="welcome" class="welcome overlay" aria-labelledby="welcome-title"><div class="welcome-card"><div class="postmark">FOR YOU<br><span>♡</span></div><span class="eyebrow">A BIRTHDAY ADVENTURE</span><div class="welcome-art"><img id="welcome-couple" alt="参考图中的两个小人"><span>✧</span><span>♡</span></div><h2 id="welcome-title">今天的主角，<br>是你呀。</h2><p>把平凡的日子过成喜欢的样子。<br>这一回，跟着小小的我们，<br>去拆开为你准备的惊喜。</p><button id="start" class="primary" disabled>正在布置小世界…</button><small>虚拟摇杆移动 · 靠近后互动<br>建议横屏游玩，竖屏也能探索</small></div></section>
+<div id="modal" class="overlay modal-overlay" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="close-modal" class="close" aria-label="关闭对话">×</button><span class="eyebrow" id="modal-kicker">A LITTLE SURPRISE</span><div id="modal-art"></div><h2 id="modal-title"></h2><p id="modal-text"></p><div id="modal-actions" class="modal-actions"></div></section></div>
+<div id="toast" role="status"></div>
+<script>/*__DATA__*/
+/*__GAME__*/</script>
+</body></html>
