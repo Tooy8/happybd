@@ -117,7 +117,7 @@ const SCENES = {
   living: {
     kicker: 'OUR LITTLE HOME',
     title: '有你在，就是好天气',
-    hint: '拖动左下摇杆，去找那个等你的人',
+    hint: '拖动摇杆，去找那个等你的人',
     wall: ['#eee2c9', '#e4d3b4'], floor: ['#dcb789', '#d3ab79'],
     bounds: { x0: 26, x1: 614, y0: 168, y1: 346 },
     npc: { x: 250, y: 250 },
@@ -1125,6 +1125,13 @@ function boot() {
       G.busy = false;
       updateUI();
     };
+    // 调试用：index.html#play 直接进入游戏（方便截图检查排版）
+    if (location.hash === '#play') {
+      $('#welcome').hidden = true;
+      G.started = true;
+      G.busy = false;
+      updateUI();
+    }
   });
   setupNav();
   setupWelcome();
@@ -1184,7 +1191,7 @@ async function showHelp() {
   await openModal({
     kicker: 'HOW TO PLAY',
     title: '小小玩法',
-    text: '① 左下摇杆 / 方向键 / WASD 移动\n② 靠近角色、礼物盒或门，按右边按钮（或空格）互动\n③ 和「我」说话，可以牵手一起走\n④ 卧室床边：牵手后可以一起躺下\n⑤ 花园树下：可以许愿\n⑥ 三个房间由左右门连通，也可以点上面的房间名切换',
+    text: '① 摇杆 / 方向键 / WASD 移动\n② 靠近角色、礼物盒或门，按右边按钮（或空格）互动\n③ 和「我」说话，可以牵手一起走\n④ 卧室床边：牵手后可以一起躺下\n⑤ 花园树下：可以许愿\n⑥ 三个房间由左右门连通，也可以点上面的房间名切换',
     actions: [{ label: '知道啦', primary: true }]
   });
 }

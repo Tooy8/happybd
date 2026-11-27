@@ -1,3 +1,8 @@
 .DS_Store
 .shot.png
 *.log
+
+# 本地响应式预览用的临时页面
+tools/iphone-*.html
+tools/talk-preview.html
+tools/portrait-preview.html
