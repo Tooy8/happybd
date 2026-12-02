@@ -955,13 +955,6 @@ async function ending() {
   G.busy = true;
   await wait(400);
   await say((D.allGifts || ['都找到了。']).map(toLine));
-  await openModal({
-    kicker: 'A LETTER FOR YOU',
-    title: '写给你的信',
-    text: C.letter || '',
-    art: `<div class="letter-art">✉</div>`,
-    actions: [{ label: '生日快乐 ♡', primary: true }]
-  });
   toast('生日快乐，我最喜欢的人。');
   G.busy = false;
 }
@@ -1191,19 +1184,7 @@ async function showCollection() {
     title: '已经收到的惊喜',
     text: collectedCount() ? '每一份都替你留好了。' : '去各个房间找找看吧。',
     art: `<div class="collection-list">${list}</div>`,
-    actions: collectedCount() === gifts.length
-      ? [{ label: '继续逛逛', primary: true }, { label: '再看一遍那封信', onClick: () => replayLetter() }]
-      : [{ label: '继续逛逛', primary: true }]
-  });
-}
-
-async function replayLetter() {
-  await openModal({
-    kicker: 'A LETTER FOR YOU',
-    title: '写给你的信',
-    text: C.letter || '',
-    art: `<div class="letter-art">✉</div>`,
-    actions: [{ label: '生日快乐 ♡', primary: true }]
+    actions: [{ label: '继续逛逛', primary: true }]
   });
 }
 

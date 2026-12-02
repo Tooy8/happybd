@@ -30,7 +30,6 @@
 .status-pill{cursor:pointer}
 .status-pill:hover{background:#fff1e2}
 .sample-gift{width:110px;height:110px;font-size:46px;display:grid;place-items:center;background:linear-gradient(160deg,#f4ead6,#e6d7bd);border:6px solid #fbf5e8;box-shadow:0 0 0 1px #d6c8ad,0 6px 16px #6b5c3a1f;border-radius:12px;margin:20px auto 0}
-.letter-art{font-size:52px;color:#c08b7d;margin-top:16px}
 .collection-list{display:grid;gap:8px;margin-top:18px;text-align:left}
 .collection-list button{padding:13px;border:1px solid #e1e3d4;background:#f4f3e9;border-radius:8px;font-size:11px;display:flex;justify-content:space-between;gap:10px;width:100%}
 .collection-list span:last-child{color:#96a180;font-size:9px}

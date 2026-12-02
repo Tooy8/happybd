@@ -25,7 +25,6 @@
 | --- | --- |
 | `playerName` / `npcName` | 对话框里的称呼 |
 | `intro` | 开场第一句话 |
-| `letter` | 集齐礼物后出现的那封信 |
 | `dialogues.start` | 走到"我"面前第一次说话时的一串台词 |
 | `dialogues.idle` | 之后每次说话随机轮换的台词 |
 | `dialogues.bed` / `bedNoHold` / `star` | 睡觉、没牵手时、许愿的台词 |
