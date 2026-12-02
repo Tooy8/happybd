@@ -58,8 +58,15 @@ const spriteSize = (name, s = 1) => {
 /* ---------------- 音效（网页内合成，无需音乐文件） ---------------- */
 const Sound = {
   on: false, ac: null, timer: null, step: 0, master: null,
-  melody: [0, 4, 7, 9, 7, 4, 2, 4, 0, 7, 9, 12, 9, 7, 4, 2],
-  bass: [0, 0, -5, -5, -3, -3, -7, -7],
+  bpm: 88,
+  // 《生日快乐》主旋律：MIDI 音高 + 时值（单位：八分音符）
+  song: [
+    [67, 1], [67, 1], [69, 2], [67, 2], [72, 2], [71, 4],
+    [67, 1], [67, 1], [69, 2], [67, 2], [74, 2], [72, 4],
+    [67, 1], [67, 1], [79, 2], [76, 2], [72, 2], [71, 2], [69, 2],
+    [77, 1], [77, 1], [76, 2], [72, 2], [74, 2], [72, 4],
+    [0, 2]
+  ],
   init() {
     if (!this.ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -82,16 +89,27 @@ const Sound = {
     o.connect(g); g.connect(this.master);
     o.start(t); o.stop(t + dur + 0.05);
   },
+  get eighth() { return 60 / this.bpm / 2; },
+  build() {
+    if (this.steps) return this.steps;
+    const steps = [];
+    for (const [midi, dur] of this.song) {
+      steps.push({ midi, dur });
+      for (let i = 1; i < dur; i++) steps.push(null);
+    }
+    return (this.steps = steps);
+  },
   tick() {
-    if (!this.ac) return;
-    const t = this.ac.currentTime + 0.01;
-    const m = this.melody[this.step % this.melody.length];
-    const f = 392 * Math.pow(2, m / 12);
-    this.note(f, t, 0.55, 0.22, 'triangle');
-    this.note(f * 2, t, 0.32, 0.05, 'sine');
-    if (this.step % 4 === 0) {
-      const b = this.bass[(this.step >> 2) % this.bass.length];
-      this.note(196 * Math.pow(2, b / 12), t, 1.1, 0.16, 'sine');
+    if (!this.ac || !this.on) return;
+    const steps = this.build();
+    const cur = steps[this.step % steps.length];
+    const t = this.ac.currentTime + 0.04;
+    if (cur && cur.midi) {
+      const f = 440 * Math.pow(2, (cur.midi - 69) / 12);
+      const len = cur.dur * this.eighth;
+      // 八音盒：主音 + 高八度泛音，轻轻响着就好
+      this.note(f, t, Math.max(0.55, len * 1.35), 0.2, 'triangle');
+      this.note(f * 2, t, Math.max(0.35, len * 0.9), 0.045, 'sine');
     }
     this.step++;
   },
@@ -101,7 +119,7 @@ const Sound = {
     this.step = 0;
     this.tick();
     clearInterval(this.timer);
-    this.timer = setInterval(() => this.on && this.tick(), 330);
+    this.timer = setInterval(() => this.on && this.tick(), this.eighth * 1000);
   },
   stop() { this.on = false; clearInterval(this.timer); },
   toggle() { this.on ? this.stop() : this.start(); return this.on; }
@@ -911,7 +929,7 @@ async function openGift(g) {
   G.busy = true;
   chime();
   const art = g.image
-    ? `<img src="${g.image}" alt="礼物图片" style="image-rendering:auto">`
+    ? `<img class="gift-photo" src="${g.image}" alt="礼物图片">`
     : `<img class="gift-art" src="${giftImage()}" alt="礼盒">`;
   await openModal({
     kicker: 'A LITTLE SURPRISE',
@@ -1163,7 +1181,10 @@ async function showCollection() {
   if (G.busy || talk) return;
   const list = gifts.map(g => {
     const got = !!G.gifts[g.id];
-    return `<button disabled><span>${got ? '♡ ' + g.name : '· 还没找到'}</span><span>${got ? '已收下' : SCENES[g.scene] ? SCENES[g.scene].title : ''}</span></button>`;
+    const thumb = got && g.image ? g.image : giftImage();
+    return `<button disabled><img class="gift-thumb" src="${thumb}" alt="">` +
+      `<span>${got ? '♡ ' + g.name : '· 还没找到'}</span>` +
+      `<span>${got ? '已收下' : SCENES[g.scene] ? SCENES[g.scene].title : ''}</span></button>`;
   }).join('');
   await openModal({
     kicker: 'MY LITTLE GIFTS',
@@ -1258,5 +1279,5 @@ boot();
 requestAnimationFrame(frame);
 
 // 调试方便：控制台可见
-window.__hb = { G, SCENES, say, goScene, openModal, draw: () => renderFrame(now()), drawChar, spr, step: dt => movePlayer(dt) };
+window.__hb = { G, SCENES, Sound, gifts, openGift, showCollection, say, goScene, openModal, draw: () => renderFrame(now()), drawChar, spr, step: dt => movePlayer(dt) };
 })();

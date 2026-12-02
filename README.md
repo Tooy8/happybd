@@ -9,7 +9,7 @@
 - 摇杆 / `WASD` / 方向键：移动
 - 空格 / 右边圆形按钮：互动（说话、牵手、拆礼物、进出门）
 - 顶部房间名：直接切换场景
-- 右上角 ♫：开关背景音乐（网页内合成的八音盒，不占文件体积）
+- 右上角 ♫：开关背景音乐（网页内合成的《生日快乐》八音盒，不占文件体积）
 
 ## 换成她自己的照片
 
@@ -32,7 +32,7 @@
 | `gifts[].scene` | 礼物放在哪个房间：`living` / `bedroom` / `garden` |
 | `gifts[].x` / `y` | 礼物盒在场景里的位置（游戏画面是 640×360，`y` 是盒子底部） |
 | `gifts[].name` / `message` | 拆开礼物时的标题和文字 |
-| `gifts[].image` | 礼物图片路径，例如 `"images/gift1.png"`；留 `null` 就显示礼盒占位图 |
+| `gifts[].image` | 礼物图片路径，例如 `"gifts/gift-bag.png"`；留 `null` 就显示礼盒占位图 |
 
 改完运行一次：
 
@@ -51,7 +51,9 @@ src/index.html       ← 页面骨架（构建模板）
 src/style.css        ← 样式
 src/game.js          ← 游戏逻辑（移动/对话/场景/睡觉动画）
 assets/              ← 从参考大图里切出来的像素素材
+gifts/               ← 三份像素礼物图（包包 / 红包 / 项链）
 tools/build.py       ← 打包：把素材、图片、样式、脚本全部塞进一个 html
+tools/make_gifts.py  ← 重新生成三份像素礼物图（需要 Pillow）
 tools/prepare_assets.py ← 重新从 reference.png 切素材（需要 Pillow）
 tools/devserver.py   ← 本地预览用，可忽略
 ```

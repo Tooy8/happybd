@@ -55,7 +55,7 @@
       "y": 322,
       "name": "第一份小惊喜",
       "message": "这一份，留给现实里的你。\n现在可以看看身边的人，他有东西想亲手交给你。",
-      "image": null
+      "image": "gifts/gift-bag.png"
     },
     {
       "id": "gift-bedroom",
@@ -64,7 +64,7 @@
       "y": 322,
       "name": "藏在晚安里的礼物",
       "message": "希望每一个晚安后面，都是一场甜甜的好梦。\n这里之后会换成真正为你准备的那一份。",
-      "image": null
+      "image": "gifts/gift-envelope.png"
     },
     {
       "id": "gift-garden",
@@ -73,7 +73,7 @@
       "y": 338,
       "name": "还有一份偏爱",
       "message": "小小世界走到这里，现实里的故事还很长。\n礼物图片和专属的话，之后会藏在这里。",
-      "image": null
+      "image": "gifts/gift-necklace.png"
     }
   ]
 }

@@ -46,6 +46,12 @@
 .stage:has(.talk.on) .scene-note{opacity:0}
 @media(max-width:600px){.gift-art{width:120px}}
 
+/* 像素礼物图 / 收藏缩略图 */
+#modal-art img.gift-photo{max-height:200px;image-rendering:pixelated;border-radius:0;filter:drop-shadow(0 10px 16px rgba(107,92,58,.16))}
+.collection-list button{align-items:center}
+.gift-thumb{width:36px;height:36px;flex:0 0 36px;object-fit:contain;image-rendering:pixelated}
+.gift-thumb + span{flex:1;min-width:0;text-align:left}
+
 /* 横屏补充：这些规则的基础样式写在媒体查询之后，必须放到文件末尾才能生效 */
 @media(max-height:520px) and (orientation:landscape){
   .talk{left:8px;right:8px;top:8px;bottom:auto;padding:8px 26px 8px 8px;gap:8px;border-radius:8px}
@@ -54,4 +60,7 @@
   .talk-text{font-size:11px;line-height:1.7;letter-spacing:0;min-height:1.7em}
   .talk-next{font-size:8px;bottom:6px}
   .sample-gift{width:65px;height:60px;font-size:27px;margin-top:12px}
+  #modal-art img.gift-photo{max-height:118px;margin-top:8px}
+  .collection-list button{padding:8px 10px}
+  .gift-thumb{width:28px;height:28px;flex-basis:28px}
 }
